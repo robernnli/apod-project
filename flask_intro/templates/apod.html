@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>My Page</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='css/styles.css') }}">
+    </head>
+
+    <body>
+        <h1>Astronomy Picture of the Day</h1>
+
+
+        <div>
+            <a class="button" href="/us">About Me Page</a>
+            <a class="button" href="/jokes">Check out Jokes</a>
+        </div>
+
+        {% if apod_data %}
+    <div>
+        <h2>{{ apod_data.title }}</h2>
+        <p>Date: {{ apod_data.date }}</p>
+        <img src="{{ apod_data.hdurl }}" alt="Image{{apod_data.title}}image" width="400" height="500"/>
+        <p>{{apod_data.explanation}}</p>
+    </div>
+    {% endif %}
+    </body>
+</html>

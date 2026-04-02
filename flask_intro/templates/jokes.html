@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dad Jokes Collector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="my-header">
+        <h1>Dad Joke Collector</h1>
+        <a href="/">Home</a> | <a href="/us">About Us</a>
+    </div>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <h2>Today's Random Joke:</h2>
+    <div class="joke-box">
+        {% if current_joke %}
+            {{ current_joke }}
+        {% else %}
+            Click "Get New Joke" to see a dad joke!
+        {% endif %}
+    </div>
+
+    <div style="text-align: center;">
+        <a href="/jokes" class="button">Get New Joke</a>
+
+        {% if current_joke %}
+        <form action="/save-joke" method="post">
+            <input type="hidden" name="joke_text" value="{{ current_joke }}">
+            <button type="submit" >Save to Favorites</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="search-section">
+        <h2>Search for Jokes</h2>
+        <form action="/search" method="post">
+            <input type="text" name="search_word" placeholder="Enter a word" required>
+            <button type="submit">Search</button>
+        </form>
+        {% if search_result %}
+        <div>
+            <h3>Search results:</h3>
+            {% for joke in search_result %}
+            <div>
+                {{ joke.summary() }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div>
+        <h2>My Favorite Jokes</h2>
+        <div>
+            {% if favorites %}
+                {% for joke in favorites %}
+                    <div>
+                        {{ joke.summary() }}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No favorite jokes yet. Save some from above!</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
